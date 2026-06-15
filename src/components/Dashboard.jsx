@@ -1,20 +1,37 @@
-<header className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-6 shadow-lg">
-  <div className="max-w-6xl mx-auto px-8 flex items-center justify-between">
-    <div className="flex items-center gap-4">
-      <img 
-        src="https://grok.x.ai/generated-image/valoria-finance-agent" 
-        alt="Mr Valoria Finance Agent" 
-        className="h-20 w-auto drop-shadow-lg"
-      />
+function Dashboard({ currency, currencies }) {
+  return (
+    <div className="space-y-8">
       <div>
-        <h1 className="text-5xl font-bold tracking-tighter">Valoria Finance</h1>
-        <p className="text-blue-200 text-xl -mt-1">Mr Valoria Finance Agent</p>
+        <h2 className="text-4xl font-bold mb-8 text-gray-900 dark:text-white">Valoria Finance Dashboard</h2>
+        <p className="text-gray-500 dark:text-gray-400">Welcome, Mr Valoria</p>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow">
+          <p className="text-gray-500">Total Balance</p>
+          <p className="text-4xl font-bold text-green-600 mt-3">12,458 {currencies[currency]}</p>
+        </div>
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow">
+          <p className="text-gray-500">Monthly Expense</p>
+          <p className="text-4xl font-bold text-red-600 mt-3">-2,340 {currencies[currency]}</p>
+        </div>
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow">
+          <p className="text-gray-500">Investments</p>
+          <p className="text-4xl font-bold text-blue-600 mt-3">28,750 {currencies[currency]}</p>
+        </div>
+        <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow">
+          <p className="text-gray-500">Savings Goal</p>
+          <p className="text-4xl font-bold text-amber-600 mt-3">68%</p>
+        </div>
+      </div>
+
+      <div className="bg-white dark:bg-gray-800 p-8 rounded-3xl shadow">
+        <h3 className="text-xl font-semibold mb-6">Recent Activity</h3>
+        <p className="text-gray-500">No recent transactions. Add your first one to get started.</p>
       </div>
     </div>
-    
-    {/* Your existing navigation tabs */}
-    <nav className="flex gap-8 text-lg font-medium">
-      {/* Add your tabs here */}
-    </nav>
-  </div>
-</header>
+  );
+}
+
+export default Dashboard;
